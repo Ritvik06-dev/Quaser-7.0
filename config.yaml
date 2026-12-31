@@ -1,0 +1,30 @@
+# The Alpaca endpoint is not a setting: broker.py only ever talks to the paper account.
+dry_run: true                      # true = simulated trades in state/, nothing is sent to Alpaca
+
+symbol: AAPL
+
+# Signal: a candle opens inside the high-low range of the candles before it and closes outside (same day only)
+candle_minutes: 15
+range_candles: 2
+stop_position: 0.5                 # where the stop sits in the range: 0.5 = middle, 1 = the far side
+reward_to_risk: 1                  # target distance = this x stop distance
+reversal_take_profit: false        # true = also exit early while in profit: sell a long on a bearish candle, cover a short on a bullish one
+reversal_wick_pct: 60              # a rejection candle has a wick at least this % of its height
+trend_filter: false                # true = only buy above the day's VWAP, only short below it
+
+max_position_pct: 10               # % of account equity per trade, long or short
+sizing_buffer_pct: 0.5             # size as if the price were this much higher, so the fill stays under the cap
+
+no_entry_minutes_before_close: 30  # no new trades this late in the day
+flatten_minutes_before_close: 5    # close whatever is open
+
+poll_seconds: 5
+candle_settle_seconds: 5           # wait this long after a candle closes for its data to be complete
+max_entry_delay_seconds: 90        # skip a signal older than this
+max_price_age_seconds: 60          # ignore a last trade older than this
+live_feed: iex                     # the free real-time feed; the backtest uses full-market (sip) data
+
+backtest:
+  start: "2024-01-01"
+  starting_cash: 100000
+  slippage_pct: 0.02               # paid on entries, stops and end-of-day exits; targets are limit orders
